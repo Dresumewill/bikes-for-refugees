@@ -2,29 +2,33 @@
  *
  * Module: HTML/CSS
  * Lesson: 1
- * 
+ *
  */
 
- :root {
-   --grey-dark: #292b2c;
-   --grey-light: #e4e4e4;
-   --orange-dark: #c05326;
-   --orange-light: #f7eae4;
-   --white: #fff;
- }
+:root {
+  --grey-dark: #292b2c;
+  --grey-light: #e4e4e4;
+  --orange-dark: #c05326;
+  --orange-light: #f7eae4;
+  --white: #fff;
+}
+
+/* Base styles */
 
 body {
   margin: 0;
-}
-
-body,
-button {
   font-family: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
   color: var(--grey-dark);
   font-size: 1rem;
+  line-height: 1.5;
 }
 
-h1,h2,h3,h4,h5,h6 {
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   margin-bottom: 0;
 }
@@ -34,17 +38,18 @@ p {
   margin-bottom: 0;
 }
 
-.header,
-.content,
-.footer {
+/* Global Layout Wrappers */
+header,
+main,
+footer {
   padding: 0 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
-/* Header */
+/* ---------------- HEADER ---------------- */
 
-.header {
+header.header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -59,14 +64,20 @@ p {
 }
 
 /* Navigation */
+nav {
+  flex-grow: 1;
+  margin-left: 2rem;
+}
 
 .navigation__list {
   display: flex;
   list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
 .navigation__item {
-  padding: 0.5rem 0;
+  padding: 0.5rem 1rem;
 }
 
 .navigation__link {
@@ -76,67 +87,117 @@ p {
   text-decoration: none;
 }
 
-
-/* Text styles */
-
-.text-highlight {
+.navigation__link:hover,
+.navigation__link:focus {
   color: var(--orange-dark);
-  font-weight: 600;
 }
 
-.arrow-right {
-  display: inline-block;
-  height: 0;
-  width: 0;
-  border: 6px solid var(--white);
-  border-left-color: var(--orange-dark);
-}
+/* ---------------- CONTENT ---------------- */
 
-
-/* Buttons */
-
-  /* INSERT BUTTON STYLES HERE */
-
-
-/* Content */
-
-.content {
+main.content {
   display: flex;
   flex-direction: column;
+  gap: 2rem;
 }
 
 /* Alert */
-
 .alert {
   background-color: var(--orange-light);
   border-left: 4px solid var(--orange-dark);
   border-radius: 4px;
-  font-size: 0.85rem;
-  line-height: 1.3;
+  font-size: 0.9rem;
+  line-height: 1.4;
   padding: 1.5rem 1rem;
   margin-bottom: 2rem;
 }
 
-/* hero */
-
+/* Hero Section */
 .hero {
-  background-image: url("header-bike.jpg");
-  background-color: var(--grey-light);
+  background-size: cover;
+  background-image: url("images/header-bike.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  color: white;
+  text-align: left;
+  padding: 6rem 1.5rem;
+  border-radius: 8px;
 }
 
-.hero h1 {
-  margin-bottom: 1rem;
+/* Optional overlay for contrast */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* darkens image */
+  z-index: 1;
+  border-radius: 8px;
+}
+
+/* Content inside hero */
+.hero__content {
+  position: relative;
+  z-index: 2; /* keeps text above overlay */
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero__content h1 {
   font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: white;
 }
 
-.hero p {
-  font-size: 1.2rem;
+.hero__content p {
+  font-size: 1.2rem; 
   margin-bottom: 2rem;
+  color: var(--orange-light);
+}
+
+/* Buttons inside hero */
+.hero__buttons {
+  display: flex;
+  justify-content: left;
+  flex-wrap: wrap;
+  gap: normal;
+}
+
+/* Button styles */
+.btn-primary,
+.btn-secondary {
+  background-color: transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #c05326; /* your orange-dark */
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #a3411e;
+}
+
+.btn-secondary {
+  background-color: white;
+  border: none;
+  color: #a3411e;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 
 /* Headings */
-
 .heading-underline {
   position: relative;
   margin-bottom: 2rem;
@@ -147,7 +208,7 @@ p {
   text-transform: uppercase;
 }
 
-.heading-underline:before {
+.heading-underline::before {
   content: "";
   position: absolute;
   bottom: -2px;
@@ -158,11 +219,10 @@ p {
   background: var(--orange-dark);
 }
 
+/* ---------------- ARTICLES ---------------- */
 
-/* Article */
-
-.article {
-  margin-bottom: 1rem;
+article.article {
+  margin-bottom: 1.5rem;
 }
 
 .article__title {
@@ -176,18 +236,19 @@ p {
   color: var(--orange-dark);
 }
 
+.article__title-link:hover,
+.article__title-link:focus {
+  text-decoration: underline;
+}
+
 .article__summary {
-  margin-top: 0;
   margin-bottom: 1rem;
 }
 
 .article__thumbnail {
   object-fit: contain;
   width: 5rem;
-}
-
-.article__read-more {
-  margin-top: 0;
+  height: auto;
 }
 
 .article__read-more a {
@@ -202,49 +263,69 @@ p {
   text-decoration: underline;
 }
 
+/* ---------------- SIDEBAR ---------------- */
+
+aside.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-width: 350px;
+}
+
+aside.sidebar article {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
 .fa {
   margin-right: 0.5rem;
   color: var(--orange-dark);
 }
 
 .facebook-link {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
   color: var(--orange-dark);
+  text-decoration: none;
 }
 
-/* Sidebar */
-
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  min-width: 350px;
+.facebook-link:hover {
+  text-decoration: underline;
 }
 
-/* Footer */
+/* ---------------- FOOTER ---------------- */
 
-.footer {
+footer.footer {
   margin-top: 2rem;
 }
 
 .footer__content {
   border-top: 2px solid var(--orange-light);
-  padding-top: 2rem;
-  padding-bottom: 2rem;
+  padding: 2rem 0;
 }
 
-.footer p {
+footer p {
   padding-bottom: 1rem;
   text-align: center;
   font-size: 0.85rem;
 }
 
-/* Media queries */
+/* ---------------- RESPONSIVE ---------------- */
 
 @media screen and (min-width: 992px) {
-  .content {
+  main.content {
     flex-direction: row;
+    align-items: flex-start;
   }
 
-  .main {
+  section.main {
+    flex: 2;
     padding-right: 2rem;
+  }
+
+  aside.sidebar {
+    flex: 1;
   }
 }
