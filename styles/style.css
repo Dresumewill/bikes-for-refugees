@@ -59,12 +59,18 @@
         }
 
         .btn-orange:hover {
-            background-color: var(--color-brand-orange-dark);
+            background-color: var(--color-white);
+            color: var(--color-brand-orange);
         }
 
         .btn-white {
             background-color: var(--color-white);
             color: var(--color-brand-orange);
+        }
+
+        .btn-white:hover {
+            background-color: var(--color-brand-orange);
+            color: var(--color-white);
         }
 
         /* SECTION HEADINGS */
