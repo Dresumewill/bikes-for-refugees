@@ -59,8 +59,8 @@
         }
 
         .btn-orange:hover {
-            background-color: var(--color-white);
-            color: var(--color-brand-orange);
+            background-color: yellowgreen;
+            color: var(--color-white);
         }
 
         .btn-white {
