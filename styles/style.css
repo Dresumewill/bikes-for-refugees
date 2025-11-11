@@ -161,7 +161,7 @@
             background-size: cover;
             background-position: center;
             color: var(--color-white);
-            padding: 9rem;
+            padding: 9rem 2rem;
             border-radius: 4px;
             margin-bottom: 3rem;
             display: flex;
